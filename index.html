@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ettore De Benedictis – Siti web per attività a Molfetta e dintorni</title>
+<meta name="description" content="Siti web per bar, pizzerie, B&B, palestre e negozi di Molfetta e dintorni. Fatti per il telefono, con menu, prenotazioni e ordini dal tavolo.">
+<meta property="og:title" content="Ettore De Benedictis – Siti web per attività locali">
+<meta property="og:description" content="Siti veloci e fatti per il telefono: menu, prenotazioni, ordini dal tavolo.">
+<meta property="og:image" content="assets/img/bar_d.jpg">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:500;src:url(assets/fonts/bricolage-grotesque-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;src:url(assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;src:url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{
+  --paper:#F4F6F8; --ink:#0E2433; --sub:#4A5B68; --yellow:#F2B705; --green:#0B6E4F; --white:#FFFFFF; --line:#D5DDE3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:18px;line-height:1.6}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(34px,4.6vw,56px);font-weight:800}
+.lead{color:var(--sub);max-width:58ch;margin:14px 0 0}
+
+/* header */
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.me{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:20px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border-radius:12px;padding:14px 22px;font-size:17px;border:2px solid var(--ink)}
+.btn.wa{background:var(--green);border-color:var(--green);color:#fff}
+.btn.wa:hover{background:#085a40}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.small{padding:9px 16px;font-size:15px}
+.wa-ico{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:28px;padding-bottom:72px}
+.hero h1{font-size:clamp(46px,6.8vw,92px);font-weight:800;letter-spacing:-.035em}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%)}
+.hero p{font-size:21px;color:var(--sub);max-width:36ch;margin:24px 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+.phone{width:290px;aspect-ratio:390/844;border-radius:46px;background:var(--ink);padding:12px;box-shadow:0 40px 80px -30px rgba(14,36,51,.55);position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:90px;height:22px;margin-left:-45px;border-radius:12px;background:var(--ink);z-index:2}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s ease}
+.screen img.on{opacity:1}
+.switch{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.switch button{font:inherit;font-size:15px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.switch button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+
+/* sections */
+section.block{padding:88px 0}
+.dark{background:var(--ink);color:#E6EEF3}
+.dark .lead{color:#AFC1CD}
+
+/* real work */
+.case{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;margin-top:40px}
+.browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.browser .bar{height:30px;background:#E6EBEF;display:flex;align-items:center;gap:7px;padding:0 12px}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#C3CDD4}
+.case h3{font-size:36px;font-weight:800;color:#fff}
+.case .kind{color:var(--yellow);font-weight:700;margin:0 0 10px}
+.case ul{margin:16px 0 26px;padding-left:20px}
+.case li{margin:6px 0}
+.case .btn.line{border-color:#fff;color:#fff}
+.case .btn.line:hover{background:#fff;color:var(--ink)}
+
+/* demos */
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:40px 32px;margin-top:44px}
+.demo a.shot{display:block;border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:#fff}
+.demo a.shot img{aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .4s ease}
+.demo a.shot:hover img{transform:scale(1.03)}
+.demo h3{font-size:26px;font-weight:700;margin-top:18px}
+.demo p{margin:6px 0 12px;color:var(--sub)}
+.demo .open{font-weight:700;color:var(--green)}
+
+/* offer */
+.offer{margin-top:40px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row h3{font-size:24px;font-weight:700}
+.row p{grid-column:1;margin:0;color:var(--sub);max-width:60ch}
+.row .price{grid-row:1/3;grid-column:2;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:30px;white-space:nowrap;text-align:right}
+.row .price small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-weight:400;font-size:15px;color:var(--sub)}
+.note{color:var(--sub);font-size:16px;margin-top:18px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--yellow);padding-top:16px}
+.steps li::before{content:counter(s);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--yellow);display:block;margin-bottom:10px}
+.steps h3{font-size:22px;font-weight:700;color:#fff;margin-bottom:6px}
+.steps p{margin:0;color:#AFC1CD;font-size:17px}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact-box{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:32px}
+.contact-box h2{font-size:clamp(30px,3.6vw,42px)}
+.contact-box ul{list-style:none;padding:0;margin:22px 0 0}
+.contact-box li{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact-box li span{color:var(--sub)}
+.contact-box li a{font-weight:700;font-family:"Bricolage Grotesque",sans-serif}
+footer{padding:28px 0 40px;color:var(--sub);font-size:15px}
+
+@media (max-width:900px){
+  .hero .wrap,.case,.about{grid-template-columns:1fr}
+  .phone{width:220px;border-radius:36px;padding:9px}
+  .screen{border-radius:28px}
+  .phone::before{top:17px;width:70px;height:18px;margin-left:-35px}
+  .demos{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  section.block{padding:60px 0}
+  header.top .btn span{display:none}
+}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .row .price{grid-row:auto;grid-column:1;text-align:left}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .8.8-2.95-.2-.3a8.2 8.2 0 1 1 6.9 3.78zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.85 2.03c0 1.2.87 2.36.99 2.52.12.16 1.72 2.62 4.16 3.68 1.54.66 2.15.72 2.92.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></symbol></svg>
+
+<header class="top"><div class="wrap">
+  <a class="me" href="#">Ettore De Benedictis</a>
+  <a class="btn wa small" href="https://wa.me/393491408938?text=Ciao%20Ettore%2C%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20informazioni%20per%20un%20sito." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span>Scrivimi</span></a>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Siti per le attività di Molfetta, <span class="hl">fatti per il telefono.</span></h1>
+      <p>Sono Ettore. Creo siti veloci per bar, pizzerie, B&amp;B, palestre e negozi: con menu, prenotazioni e ordini dal tavolo, se ti servono.</p>
+      <div class="btns">
+        <a class="btn wa" href="https://wa.me/393491408938?text=Ciao%20Ettore%2C%20vorrei%20un%20preventivo%20per%20un%20sito." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Chiedi un preventivo</a>
+        <a class="btn line" href="#lavori">Guarda i lavori</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="phone" aria-hidden="true"><div class="screen" id="screen">
+        <img src="assets/img/bar_m.jpg" alt="" class="on">
+        <img src="assets/img/pizzeria_m.jpg" alt="">
+        <img src="assets/img/bnb_m.jpg" alt="">
+        <img src="assets/img/palestra_m.jpg" alt="">
+      </div></div>
+      <div class="switch" role="group" aria-label="Scegli l'esempio da vedere nel telefono">
+        <button type="button" aria-pressed="true">Bar</button>
+        <button type="button" aria-pressed="false">Pizzeria</button>
+        <button type="button" aria-pressed="false">B&amp;B</button>
+        <button type="button" aria-pressed="false">Palestra</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block dark" id="lavori">
+  <div class="wrap">
+    <h2 style="color:#fff">Un sito vero, online adesso</h2>
+    <p class="lead">Il lavoro più recente, fatto per un'azienda di Bari che vende defibrillatori.</p>
+    <div class="case">
+      <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="assets/img/cardioshop_d.jpg" alt="La home page di cardioshop.it, negozio online di defibrillatori" loading="lazy" width="960" height="600"></div>
+      <div>
+        <p class="kind">Negozio online su WordPress e WooCommerce</p>
+        <h3>Cardioshop.it</h3>
+        <ul>
+          <li>Restyling grafico e versione per smartphone e tablet</li>
+          <li>Nuovi prodotti, pagine e modulo di contatto</li>
+          <li>Banner dei cookie e cookie policy a norma GDPR</li>
+          <li>Font caricati in locale e plugin aggiornati per un sito più veloce</li>
+        </ul>
+        <a class="btn line" href="https://www.cardioshop.it/" target="_blank" rel="noopener">Visita cardioshop.it</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Quattro esempi da provare</h2>
+    <p class="lead">Attività inventate, siti funzionanti: aprili dal telefono e prova a ordinare, prenotare o cambiare giorno. Così vedi come potrebbe essere il tuo.</p>
+    <div class="demos">
+      <div class="demo">
+        <a class="shot" href="demo/bar/index.html?tavolo=4"><img src="assets/img/bar_d.jpg" alt="Anteprima del sito del Caffè del Porto" loading="lazy" width="960" height="600"></a>
+        <h3>Bar con ordini dal tavolo</h3>
+        <p>Il cliente inquadra il QR code sul tavolo, sceglie dal menu e invia la comanda. C'è anche l'asporto con orario di ritiro.</p>
+        <a class="open" href="demo/bar/index.html?tavolo=4">Prova a ordinare</a>
+      </div>
+      <div class="demo">
+        <a class="shot" href="demo/pizzeria/index.html"><img src="assets/img/pizzeria_d.jpg" alt="Anteprima del sito della Pizzeria Forno Ventuno" loading="lazy" width="960" height="600"></a>
+        <h3>Pizzeria</h3>
+        <p>Menu diviso per categorie con prezzi sempre aggiornati, orari e pulsante per ordinare da asporto al telefono o su WhatsApp.</p>
+        <a class="open" href="demo/pizzeria/index.html">Apri il menu</a>
+      </div>
+      <div class="demo">
+        <a class="shot" href="demo/bnb/index.html"><img src="assets/img/bnb_d.jpg" alt="Anteprima del sito del B&amp;B Le Volte di Levante" loading="lazy" width="960" height="600"></a>
+        <h3>B&amp;B con richiesta di prenotazione</h3>
+        <p>L'ospite sceglie date e camera e vede subito il totale. La richiesta arriva all'host, senza commissioni dei portali.</p>
+        <a class="open" href="demo/bnb/index.html">Prova le date</a>
+      </div>
+      <div class="demo">
+        <a class="shot" href="demo/palestra/index.html"><img src="assets/img/palestra_d.jpg" alt="Anteprima del sito di Officina Fitness" loading="lazy" width="960" height="600"></a>
+        <h3>Palestra</h3>
+        <p>Orari dei corsi giorno per giorno, posti liberi, confronto degli abbonamenti e prenotazione della lezione di prova.</p>
+        <a class="open" href="demo/palestra/index.html">Guarda gli orari</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <h2>Cosa posso fare per te</h2>
+    <p class="lead">Mi occupo io di tutto, dal dominio alla pubblicazione, e ogni sito è fatto prima di tutto per il telefono. Il primo incontro e il preventivo sono gratuiti.</p>
+    <div class="offer">
+      <div class="row"><h3>Sito di una pagina</h3><p>Chi sei, cosa offri, orari, mappa e contatti. Ideale per iniziare a farti trovare su Google.</p><div class="price">da 190 €</div></div>
+      <div class="row"><h3>Sito completo</h3><p>Fino a 5 pagine, con menu o listino, galleria foto e modulo di contatto.</p><div class="price">da 390 €</div></div>
+      <div class="row"><h3>Ordini, prenotazioni o shop</h3><p>Comande dal tavolo con QR code, richieste di prenotazione, piccolo negozio online.</p><div class="price">da 590 €</div></div>
+      <div class="row"><h3>Sistemo il tuo sito</h3><p>Il sito che hai già non si legge dal telefono, è lento o ha il banner dei cookie da mettere a norma.</p><div class="price">da 80 €</div></div>
+      <div class="row"><h3>Manutenzione</h3><p>Aggiornamenti, backup, cambio di prezzi e orari quando serve, senza doverci pensare tu.</p><div class="price">da 15 €<small>al mese</small></div></div>
+    </div>
+    <p class="note">I prezzi sono indicativi: il costo finale dipende da cosa ti serve e lo concordiamo prima di iniziare. Dominio e hosting si pagano a parte, di solito poche decine di euro l'anno.</p>
+  </div>
+</section>
+
+<section class="block dark">
+  <div class="wrap">
+    <h2 style="color:#fff">Come lavoriamo</h2>
+    <ol class="steps">
+      <li><h3>Ci conosciamo</h3><p>Ci vediamo nella tua attività a Molfetta o ci sentiamo su WhatsApp. Mi racconti cosa ti serve.</p></li>
+      <li><h3>Ti mostro una bozza</h3><p>Ti mando il link al sito di prova: lo guardi dal telefono, come faranno i tuoi clienti.</p></li>
+      <li><h3>La sistemiamo insieme</h3><p>Testi, foto, colori e prezzi: cambiamo tutto quello che non ti convince.</p></li>
+      <li><h3>Andiamo online</h3><p>Pubblico il sito sul tuo dominio e ti spiego come cambiare da solo le cose più semplici.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="contatti">
+  <div class="wrap about">
+    <div>
+      <h2>Chi sono</h2>
+      <p class="lead">Vivo a Molfetta e studio Scienze della comunicazione per l'intrattenimento digitale. Vengo dall'assistenza clienti e dal supporto tecnico: so spiegare le cose tecniche in modo semplice e rispondo in fretta.</p>
+      <p class="lead">Oltre ai siti, scrivo programmi in Python che automatizzano il lavoro, per esempio il montaggio di video brevi per i social.</p>
+      <p style="margin-top:24px"><a class="btn line" href="cv/index.html">Leggi il mio CV</a></p>
+    </div>
+    <div class="contact-box">
+      <h2>Parliamo del tuo sito</h2>
+      <p class="lead" style="margin-top:10px">Scrivimi cosa fa la tua attività: ti rispondo con un'idea e un prezzo.</p>
+      <p style="margin:22px 0 0"><a class="btn wa" href="https://wa.me/393491408938?text=Ciao%20Ettore%2C%20vorrei%20un%20preventivo%20per%20un%20sito." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Scrivimi su WhatsApp</a></p>
+      <ul>
+        <li><span>Telefono</span><a href="tel:+393491408938">349 140 8938</a></li>
+        <li><span>Email</span><a href="mailto:ettoredebenedictis@gmail.com">ettoredebenedictis@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://it.linkedin.com/in/ettore-de-benedictis-8396141b3" target="_blank" rel="noopener">Ettore De Benedictis</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Ettore De Benedictis, Molfetta (BA). Le attività dei siti di esempio sono inventate.</div></footer>
+
+<script>
+(function(){
+  const imgs=[...document.querySelectorAll('#screen img')],btns=[...document.querySelectorAll('.switch button')];
+  let i=0,timer=null;
+  function go(n){i=n;imgs.forEach((im,k)=>im.classList.toggle('on',k===n));btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===n));}
+  btns.forEach((b,k)=>b.addEventListener('click',()=>{go(k);stop();}));
+  function stop(){clearInterval(timer);timer=null;}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>go((i+1)%imgs.length),3500);}
+})();
+</script>
+</body>
+</html>

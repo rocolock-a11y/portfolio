@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV – Ettore De Benedictis, web designer freelance</title>
+<meta name="description" content="Curriculum di Ettore De Benedictis, web designer freelance a Molfetta: siti WordPress, WooCommerce, siti per attività locali.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:500;src:url(../assets/fonts/bricolage-grotesque-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;src:url(../assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;src:url(../assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--paper:#F4F6F8;--ink:#0E2433;--sub:#4A5B68;--yellow:#F2B705;--green:#0B6E4F;--line:#D5DDE3;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:16.5px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em}
+
+.toolbar{max-width:1040px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar a.back{font-weight:700;text-decoration:none}
+.toolbar a.back:hover{text-decoration:underline}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{font:inherit;font-weight:700;font-size:15px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none}
+.tbtn.primary{background:var(--ink);color:#fff}
+
+.sheet{max-width:1040px;margin:0 auto 48px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:300px 1fr}
+aside.side{background:var(--ink);color:#DCE6EC;padding:36px 28px}
+aside.side h1{font-size:34px;font-weight:800;color:#fff}
+.role{margin:10px 0 0;color:var(--yellow);font-weight:700;font-size:17px}
+.side h2{font-size:17px;font-weight:700;color:#fff;margin:30px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--yellow);display:inline-block}
+.side ul{list-style:none;padding:0;margin:0}
+.side li{margin:6px 0}
+.contacts li a{color:#fff;font-weight:700;text-decoration:none;word-break:break-word}
+.contacts li a:hover{text-decoration:underline}
+.contacts span{display:block;font-size:14px;color:#9FB2BF}
+.skills li{display:flex;justify-content:space-between;gap:8px}
+.skills li b{font-weight:400}
+.skills li i{font-style:normal;color:#9FB2BF;font-size:14px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid #3E5566;border-radius:999px;padding:3px 10px;font-size:14px}
+
+main.body{padding:36px 40px}
+.profile{font-size:18px;max-width:62ch;margin:0}
+.sec{margin-top:34px}
+.sec>h2{font-size:24px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.sec>h2::after{content:"";flex:1;height:2px;background:var(--line)}
+.item{display:grid;grid-template-columns:132px 1fr;gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.when{color:var(--sub);font-size:15px;padding-top:2px;font-family:"Bricolage Grotesque",sans-serif;font-weight:500}
+.contacts li a,.consent{font-family:"Bricolage Grotesque",sans-serif}
+.item h3{font-size:19px;font-weight:700}
+.where{color:var(--sub);font-size:15px;margin:2px 0 6px}
+.item ul{margin:6px 0 0;padding-left:18px}
+.item li{margin:3px 0}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.links a{font-weight:700;color:var(--green)}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--ink);width:max-content}
+summary::marker{color:var(--yellow)}
+.demo-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;margin-top:10px}
+.demo-list a{display:block;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none}
+.demo-list a:hover{border-color:var(--ink)}
+.demo-list b{display:block}
+.demo-list small{color:var(--sub)}
+.consent{margin-top:30px;font-size:12.5px;color:var(--sub)}
+
+@media screen and (max-width:820px){
+  .sheet{grid-template-columns:1fr;border-radius:0;border-left:0;border-right:0}
+  main.body{padding:28px 22px}
+  .item{grid-template-columns:1fr}
+  .demo-list{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff;font-size:9.2pt;line-height:1.42}
+  .toolbar{display:none}
+  .sheet{border:0;border-radius:0;margin:0;max-width:none;height:296mm;overflow:hidden;grid-template-columns:62mm 1fr}
+  .contacts span{font-size:7.8pt}
+  .contacts li{margin:1.2mm 0}
+  .side li{margin:1mm 0}
+  aside.side,aside.side *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  aside.side{padding:10mm 6mm}
+  aside.side h1{font-size:20pt}
+  .role{font-size:10.5pt}
+  .side h2{font-size:10.5pt;margin:5mm 0 2mm}
+  .skills li{display:block}
+  .skills li i{display:block;font-size:8pt}
+  .chips span{font-size:8pt;padding:1px 7px}
+  main.body{padding:8mm 9mm 6mm 8mm}
+  .profile{font-size:9.8pt}
+  .sec{margin-top:3.2mm}
+  .sec>h2{font-size:12.5pt;margin-bottom:1mm}
+  .item{grid-template-columns:24mm 1fr;padding:1.3mm 0;break-inside:avoid}
+  .when{font-size:8.5pt}
+  .item h3{font-size:10.5pt}
+  .where{font-size:8.6pt;margin:0 0 1mm}
+  .item ul{margin:1mm 0 0}
+  .item li{margin:.6mm 0}
+  details{margin-top:0}
+  details>summary{display:none}
+  .links{margin-top:1mm}
+  .demo-list{grid-template-columns:1fr 1fr;gap:1.5mm 3mm;margin-top:1.5mm}
+  .demo-list a{padding:1.2mm 2.5mm;border-width:1px}
+  .demo-list small{display:none}
+  .demo-list{grid-template-columns:repeat(4,1fr)}
+  .consent{font-size:7pt;margin-top:2mm}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="back" href="../index.html">Torna al portfolio</a>
+  <div class="tools">
+    <button class="tbtn" type="button" id="toggle">Apri tutti i dettagli</button>
+    <button class="tbtn primary" type="button" onclick="window.print()">Salva in PDF o stampa</button>
+  </div>
+</div>
+
+<div class="sheet">
+  <aside class="side">
+    <h1>Ettore De Benedictis</h1>
+    <p class="role">Web designer freelance</p>
+
+    <h2>Contatti</h2>
+    <ul class="contacts">
+      <li><span>Telefono e WhatsApp</span><a href="https://wa.me/393491408938" target="_blank" rel="noopener">+39 349 140 8938</a></li>
+      <li><span>Email</span><a href="mailto:ettoredebenedictis@gmail.com">ettoredebenedictis@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://it.linkedin.com/in/ettore-de-benedictis-8396141b3" target="_blank" rel="noopener">ettore-de-benedictis</a></li>
+      <li><span>Città</span>Molfetta (BA), disponibile anche da remoto</li>
+    </ul>
+
+    <h2>Competenze web</h2>
+    <ul class="skills">
+      <li><b>WordPress</b><i>siti e temi</i></li>
+      <li><b>WooCommerce</b><i>negozi online</i></li>
+      <li><b>HTML e CSS</b><i>siti responsive</i></li>
+      <li><b>GDPR e cookie</b><i>Complianz</i></li>
+      <li><b>Pubblicazione</b><i>hosting, GitHub Pages</i></li>
+      <li><b>Strumenti di IA</b><i>per lavorare più veloce</i></li>
+    </ul>
+
+    <h2>Altre competenze</h2>
+    <div class="chips"><span>Python</span><span>Java base</span><span>Automazioni</span><span>Montaggio video</span><span>Pacchetto Office</span><span>Assistenza clienti</span></div>
+
+    <h2>Lingue</h2>
+    <ul class="skills">
+      <li><b>Italiano</b><i>madrelingua</i></li>
+      <li><b>Inglese</b><i>B2</i></li>
+    </ul>
+
+    <h2>Punti di forza</h2>
+    <ul>
+      <li>Spiego le cose tecniche in modo semplice</li>
+      <li>Rispondo in fretta e rispetto le scadenze</li>
+      <li>Imparo da solo e risolvo problemi</li>
+    </ul>
+  </aside>
+
+  <main class="body">
+    <p class="profile">Realizzo siti web per piccole attività: siti vetrina, menu digitali, richieste di prenotazione, ordini dal tavolo e negozi online con WooCommerce. Ogni sito è pensato prima di tutto per il telefono. Vengo da diversi anni di assistenza clienti e supporto tecnico, quindi so ascoltare cosa serve al cliente e spiegarglielo in modo chiaro.</p>
+
+    <section class="sec">
+      <h2>Progetti web</h2>
+
+      <div class="item">
+        <div class="when">Novembre 2026</div>
+        <div>
+          <h3>Cardioshop.it</h3>
+          <p class="where">Negozio online di defibrillatori, WordPress e WooCommerce, lavoro su commissione</p>
+          <ul>
+            <li>Restyling grafico e adattamento del sito a smartphone e tablet</li>
+            <li>Inserimento di nuovi prodotti, pagine e modulo di contatto</li>
+          </ul>
+          <details>
+            <summary>Altri dettagli</summary>
+            <ul>
+              <li>Banner dei cookie e cookie policy a norma GDPR con Complianz</li>
+              <li>Font Google caricati in locale per privacy e velocità</li>
+              <li>Aggiornamento dei plugin, backup e pulizia delle pagine doppie</li>
+            </ul>
+          </details>
+          <div class="links"><a href="https://www.cardioshop.it/" target="_blank" rel="noopener">Visita il sito</a></div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="when">Dicembre 2026</div>
+        <div>
+          <h3>Portfolio e quattro siti dimostrativi</h3>
+          <p class="where">Siti per attività locali, funzionanti e provabili dal telefono</p>
+          <div class="demo-list">
+            <a href="../demo/bar/index.html?tavolo=4"><b>Bar</b><small>Ordini dal tavolo con QR code e asporto</small></a>
+            <a href="../demo/pizzeria/index.html"><b>Pizzeria</b><small>Menu a schede, orari, asporto</small></a>
+            <a href="../demo/bnb/index.html"><b>B&amp;B</b><small>Date, camere e prezzo totale</small></a>
+            <a href="../demo/palestra/index.html"><b>Palestra</b><small>Orari corsi e prova gratuita</small></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="when">2026</div>
+        <div>
+          <h3>Clipbot, automazione video in Python</h3>
+          <p class="where">Progetto personale</p>
+          <ul><li>Software che crea in automatico clip per i social da un video lungo: trascrizione, scelta dei momenti migliori, sottotitoli e pubblicazione su TikTok e YouTube, con valutazione tramite IA</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Esperienza lavorativa</h2>
+      <div class="item">
+        <div class="when">Gen – Ago 2026<br>Ago – Nov 2020</div>
+        <div><h3>Operatore telefonico</h3><p class="where">Network Contacts, Molfetta</p>
+          <ul><li>Chiamate in entrata e in uscita per una commessa di telefonia: assistenza e gestione delle richieste dei clienti</li></ul></div>
+      </div>
+      <div class="item">
+        <div class="when">Set 2023 – Apr 2025</div>
+        <div><h3>Tecnico help desk</h3><p class="where">MosaicoGroup, Molfetta</p>
+          <ul><li>Monitoraggio della dashboard allarmi e gestione di ogni segnalazione secondo procedura, con software interni e VPN aziendali</li></ul></div>
+      </div>
+      <div class="item">
+        <div class="when">2018 – 2020<br>Mag 2025 – Gen 2026</div>
+        <div><h3>Altre esperienze</h3><p class="where">Ristorazione, edilizia, aiutante elettricista</p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Formazione</h2>
+      <div class="item"><div class="when">2026 – in corso</div><div><h3>Scienze della comunicazione – Digital Entertainment and Gaming</h3><p class="where">Università eCampus</p></div></div>
+      <div class="item"><div class="when">2023</div><div><h3>Corso di programmazione Java</h3><p class="where">Volta Institute Academy</p></div></div>
+      <div class="item"><div class="when">2018</div><div><h3>Diploma di Liceo Scientifico</h3><p class="where">Liceo Scientifico "A. Einstein", Molfetta</p></div></div>
+    </section>
+
+    <p class="consent">Autorizzo il trattamento dei dati personali contenuti nel curriculum vitae ai sensi del Reg. UE 2016/679 (GDPR) e del D.Lgs. 196/2003.</p>
+  </main>
+</div>
+
+<script>
+const t=document.getElementById('toggle');
+t.addEventListener('click',()=>{const ds=[...document.querySelectorAll('details')];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);t.textContent=open?'Chiudi i dettagli':'Apri tutti i dettagli';});
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+</script>
+</body>
+</html>

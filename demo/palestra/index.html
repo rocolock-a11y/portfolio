@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officina Fitness – Molfetta (sito dimostrativo)</title>
+<meta name="description" content="Sito dimostrativo di una palestra: orari dei corsi, abbonamenti e prova gratuita. Realizzato da Ettore De Benedictis.">
+<style>
+@font-face{font-family:Anton;src:url(../../assets/fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;src:url(../../assets/fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(../../assets/fonts/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(../../assets/fonts/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--navy:#14213D;--orange:#FF5A1F;--concrete:#E4E6EA;--paper:#FFFFFF;--ink:#1B2233;--muted:#5A6275}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Barlow,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:18px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.demo-bar{background:#000;color:#fff;font-size:14px;padding:8px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.demo-bar a{color:#fff}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.5px}
+
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+.logo{font-family:Anton,sans-serif;font-size:26px;text-decoration:none;color:#fff}
+.logo b{color:var(--orange);font-weight:400}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:4px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:#E04612}
+
+.hero{background:var(--navy);color:#fff;padding:40px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+.hero h1{font-size:clamp(56px,9vw,124px);text-transform:uppercase}
+.hero h1 span{display:block;color:var(--orange)}
+.hero p{font-size:20px;max-width:40ch;color:#C9D1E3;margin:24px 0 30px}
+.today{background:#fff;color:var(--ink);border-radius:6px;padding:24px;border-top:8px solid var(--orange)}
+.today h2{font-size:30px;margin-bottom:6px}
+.today .day{color:var(--muted);margin:0 0 14px}
+.slot{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--concrete);align-items:center}
+.slot time{font-weight:700}
+.slot .who{color:var(--muted);font-size:15px}
+.spots{font-size:14px;font-weight:700;padding:3px 8px;border-radius:3px;background:var(--concrete)}
+.spots.low{background:#FFE1D6;color:#B33A0E}
+
+section{padding:84px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(40px,6vw,72px);text-transform:uppercase}
+.sec-head p{margin:0;color:var(--muted);max-width:42ch}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.days button{font:inherit;font-weight:700;background:var(--concrete);border:0;padding:10px 16px;border-radius:4px;cursor:pointer;color:var(--ink)}
+.days button[aria-selected="true"]{background:var(--navy);color:#fff}
+#sched .slot{grid-template-columns:110px 1fr auto;font-size:19px}
+
+.plans{background:var(--concrete)}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:6px;overflow:hidden}
+table.cmp th,table.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--concrete)}
+table.cmp thead th{font-family:Anton,sans-serif;font-weight:400;font-size:26px;background:var(--navy);color:#fff}
+table.cmp thead th.hl{background:var(--orange)}
+table.cmp td.yes{font-weight:700;color:#1C7A44}
+table.cmp td.no{color:#9AA0AE}
+table.cmp tr.price td{font-family:Anton,sans-serif;font-size:30px}
+table.cmp tr.price td:first-child{font-family:Barlow,sans-serif;font-size:18px}
+.scroll{overflow-x:auto}
+
+.trial .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.trial h2{font-size:clamp(40px,5vw,64px);text-transform:uppercase}
+.trial p.lead{color:var(--muted)}
+form.f{display:grid;gap:14px;background:var(--navy);padding:28px;border-radius:6px;color:#fff}
+form.f label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+form.f input,form.f select{font:inherit;padding:12px;border-radius:4px;border:0;color:var(--ink)}
+.err{color:#FFB199;font-weight:700;margin:0}
+.ok{display:none;background:var(--navy);color:#fff;padding:28px;border-radius:6px}
+.ok h3{font-size:34px;color:var(--orange);margin-bottom:10px}
+footer{background:var(--navy);color:#AEB8CD;padding:26px 0;font-size:15px}
+
+@media (max-width:860px){
+  .hero .wrap,.trial .wrap{grid-template-columns:1fr}
+  section{padding:56px 0}
+  #sched .slot{grid-template-columns:70px 1fr;}
+  #sched .slot .spots{grid-column:2}
+  .demo-bar{font-size:12px;padding:6px 14px}
+  header.top .btn{padding:9px 14px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><span>Sito dimostrativo con un'attività inventata. Realizzato da Ettore De Benedictis.</span><a href="../../index.html#lavori">Torna al portfolio</a></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Officina <b>Fitness</b></a>
+  <a class="btn" href="#prova">Prova gratis</a>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Allenati con un coach. <span>Non da solo.</span></h1>
+      <p>Sala pesi, corsi in piccoli gruppi e personal training a Molfetta. Aperti dalle 6:30 alle 22:00, anche la domenica mattina.</p>
+      <a class="btn" href="#prova">Prenota la prova gratuita</a>
+    </div>
+    <div class="today" aria-live="polite">
+      <h2>Corsi di oggi</h2>
+      <p class="day" id="todayLabel"></p>
+      <div id="todayList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="orari">
+  <div class="wrap">
+    <div class="sec-head"><h2>Orari dei corsi</h2><p>Massimo 12 persone per corso. Prenoti il posto dall'app o in reception.</p></div>
+    <div class="days" role="tablist" aria-label="Giorno della settimana" id="days"></div>
+    <div id="sched"></div>
+  </div>
+</section>
+
+<section class="plans" id="abbonamenti">
+  <div class="wrap">
+    <div class="sec-head"><h2>Abbonamenti</h2><p>Nessun costo di iscrizione a dicembre. Puoi sospendere l'abbonamento fino a 30 giorni l'anno.</p></div>
+    <div class="scroll">
+    <table class="cmp">
+      <thead><tr><th scope="col"></th><th scope="col">Sala</th><th scope="col" class="hl">Completo</th><th scope="col">Personal</th></tr></thead>
+      <tbody>
+        <tr class="price"><td>Prezzo al mese</td><td>35 €</td><td>49 €</td><td>99 €</td></tr>
+        <tr><td>Sala pesi e cardio</td><td class="yes">Sì</td><td class="yes">Sì</td><td class="yes">Sì</td></tr>
+        <tr><td>Corsi di gruppo</td><td class="no">No</td><td class="yes">Illimitati</td><td class="yes">Illimitati</td></tr>
+        <tr><td>Scheda di allenamento</td><td class="yes">1 ogni 3 mesi</td><td class="yes">1 al mese</td><td class="yes">Personalizzata</td></tr>
+        <tr><td>Sedute con il personal trainer</td><td class="no">No</td><td class="no">No</td><td class="yes">4 al mese</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="trial" id="prova">
+  <div class="wrap">
+    <div>
+      <h2>La prima lezione è gratis</h2>
+      <p class="lead">Scegli il corso e il giorno. Ti richiamiamo per confermare e ti aspettiamo 10 minuti prima con scarpe pulite e un asciugamano.</p>
+    </div>
+    <div>
+      <form class="f" id="f" novalidate>
+        <label>Nome<input id="n" autocomplete="name"></label>
+        <label>Telefono<input id="t" type="tel" autocomplete="tel"></label>
+        <label>Corso<select id="c"></select></label>
+        <label>Giorno<select id="g"></select></label>
+        <p class="err" id="e" role="alert"></p>
+        <button class="btn" type="submit">Prenota la prova</button>
+      </form>
+      <div class="ok" id="ok" aria-live="polite"><h3>Prova prenotata</h3><p id="okText"></p><p style="color:#C9D1E3;font-size:15px">Nel sito reale la richiesta arriva alla reception via email o WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Officina Fitness è un'attività di fantasia creata per mostrare un esempio di sito.</div></footer>
+
+<script>
+const days=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
+const S={
+ "Lunedì":[["07:00","Functional","Marco",4],["13:00","Pilates","Giulia",7],["18:30","Cross training","Marco",2],["20:00","Pugilato","Vito",5]],
+ "Martedì":[["07:00","Spinning","Anna",6],["18:00","Pilates","Giulia",3],["19:30","Total body","Anna",8]],
+ "Mercoledì":[["07:00","Functional","Marco",5],["13:00","Yoga","Giulia",9],["18:30","Cross training","Marco",1],["20:00","Pugilato","Vito",4]],
+ "Giovedì":[["07:00","Spinning","Anna",7],["18:00","Pilates","Giulia",5],["19:30","Total body","Anna",6]],
+ "Venerdì":[["07:00","Functional","Marco",8],["18:30","Cross training","Marco",3],["20:00","Pugilato","Vito",6]],
+ "Sabato":[["10:00","Total body","Anna",4],["11:30","Yoga","Giulia",10]],
+ "Domenica":[["09:30","Functional all'aperto","Marco",9]]
+};
+const row=([h,c,w,s])=>`<div class="slot"><time>${h}</time><div><strong>${c}</strong><div class="who">con ${w}</div></div><span class="spots ${s<=3?'low':''}">${s} ${s===1?'posto':'posti'}</span></div>`;
+const idx=(new Date().getDay()+6)%7, today=days[idx];
+document.getElementById('todayLabel').textContent=today+", posti ancora liberi";
+document.getElementById('todayList').innerHTML=S[today].map(row).join('');
+const dBox=document.getElementById('days'),sched=document.getElementById('sched');
+function show(d){dBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.textContent===d));sched.innerHTML=S[d].map(row).join('');}
+days.forEach(d=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=d;b.onclick=()=>show(d);dBox.appendChild(b);});
+show(today);
+const courses=[...new Set(Object.values(S).flat().map(x=>x[1]))];
+const c=document.getElementById('c'),g=document.getElementById('g');
+c.innerHTML=courses.map(x=>`<option>${x}</option>`).join('');
+function fillDays(){const k=c.value;g.innerHTML=days.flatMap(d=>S[d].filter(x=>x[1]===k).map(x=>`<option>${d} alle ${x[0]}</option>`)).join('');}
+c.onchange=fillDays;fillDays();
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const n=document.getElementById('n').value.trim(),t=document.getElementById('t').value.trim(),E=document.getElementById('e');
+ if(!n||t.replace(/\D/g,'').length<9){E.textContent='Inserisci il nome e un numero di telefono valido, così possiamo confermarti la prova.';return;}
+ E.textContent='';document.getElementById('okText').textContent=`${n}, ti aspettiamo a ${c.value}, ${g.value}. Ti chiamiamo al ${t} per confermare.`;
+ document.getElementById('f').style.display='none';document.getElementById('ok').style.display='block';};
+</script>
+</body>
+</html>
