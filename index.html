@@ -40,6 +40,9 @@ header.top .wrap{display:flex;justify-content:space-between;align-items:center;p
 .btn.small{padding:9px 16px;font-size:15px}
 .wa-ico{width:20px;height:20px;flex:none}
 
+.topnav{display:flex;align-items:center;gap:22px}
+.topnav>a:not(.btn){font-weight:700;text-decoration:none}
+.topnav>a:not(.btn):hover{text-decoration:underline}
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:28px;padding-bottom:72px}
 .hero h1{font-size:clamp(46px,6.8vw,92px);font-weight:800;letter-spacing:-.035em}
@@ -141,6 +144,8 @@ dialog.req::backdrop{background:rgba(14,36,51,.55)}
   .steps{grid-template-columns:1fr 1fr}
   section.block{padding:60px 0}
   header.top .btn span{display:none}
+  .hide-m{display:none}
+  .topnav{gap:16px}
 }
 @media (max-width:520px){
   .steps{grid-template-columns:1fr}
@@ -154,7 +159,7 @@ dialog.req::backdrop{background:rgba(14,36,51,.55)}
 
 <header class="top"><div class="wrap">
   <a class="me" href="#">Ettore De Benedictis</a>
-  <a class="btn wa small" href="#contatti" data-open-form><svg class="wa-ico"><use href="#wa"/></svg><span>Scrivimi</span></a>
+  <nav class="topnav" aria-label="Menu"><a href="#lavori" class="hide-m">Lavori</a><a href="#prezzi" class="hide-m">Prezzi</a><a href="cv/index.html">CV</a><a class="btn wa small" href="#contatti" data-open-form><svg class="wa-ico"><use href="#wa"/></svg><span>Scrivimi</span></a></nav>
 </div></header>
 
 <section class="hero">
@@ -239,7 +244,7 @@ dialog.req::backdrop{background:rgba(14,36,51,.55)}
   </div>
 </section>
 
-<section class="block" style="padding-top:0">
+<section class="block" style="padding-top:0" id="prezzi">
   <div class="wrap">
     <h2>Cosa posso fare per te</h2>
     <p class="lead">Mi occupo io di tutto, dal dominio alla pubblicazione, e ogni sito è fatto prima di tutto per il telefono. Il primo incontro e il preventivo sono gratuiti.</p>
