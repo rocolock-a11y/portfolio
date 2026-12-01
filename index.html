@@ -107,6 +107,30 @@ section.block{padding:88px 0}
 .contact-box li span{color:var(--sub)}
 .contact-box li a{font-weight:700;font-family:"Bricolage Grotesque",sans-serif}
 footer{padding:28px 0 40px;color:var(--sub);font-size:15px}
+/* request form */
+dialog.req{border:0;border-radius:18px;padding:0;max-width:520px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 30px 80px -20px rgba(14,36,51,.6)}
+dialog.req::backdrop{background:rgba(14,36,51,.55)}
+.req-in{padding:28px}
+.req-top{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.req-top h2{font-size:30px}
+.x{font:inherit;font-size:26px;line-height:1;border:0;background:none;cursor:pointer;color:var(--ink);padding:4px 8px;border-radius:8px}
+.req p.hint{color:var(--sub);margin:8px 0 18px;font-size:16px}
+.req form{display:grid;gap:14px}
+.req label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.req label small{font-weight:400;color:var(--sub)}
+.req input,.req select,.req textarea{font:inherit;font-size:16px;font-weight:400;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.req input:focus,.req select:focus,.req textarea:focus{border-color:var(--ink);outline:none}
+.req textarea{min-height:96px;resize:vertical}
+.req .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.req .err{color:#B3261E;font-weight:700;font-size:15px;margin:0}
+.req .btn.wa{justify-content:center;width:100%;font:inherit;font-weight:700;cursor:pointer}
+.req .alt{font-size:15px;color:var(--sub);margin:4px 0 0;text-align:center}
+.req .sent{display:none}
+.req .sent h2{font-size:30px;margin-bottom:8px}
+.req .sent p{color:var(--sub)}
+.req button.btn{font-family:inherit;cursor:pointer}
+@media (max-width:520px){.req .two{grid-template-columns:1fr}.req-in{padding:22px}}
+
 
 @media (max-width:900px){
   .hero .wrap,.case,.about{grid-template-columns:1fr}
@@ -130,7 +154,7 @@ footer{padding:28px 0 40px;color:var(--sub);font-size:15px}
 
 <header class="top"><div class="wrap">
   <a class="me" href="#">Ettore De Benedictis</a>
-  <a class="btn wa small" href="https://wa.me/393491408938?text=Ciao%20Ettore%2C%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20informazioni%20per%20un%20sito." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span>Scrivimi</span></a>
+  <a class="btn wa small" href="#contatti" data-open-form><svg class="wa-ico"><use href="#wa"/></svg><span>Scrivimi</span></a>
 </div></header>
 
 <section class="hero">
@@ -139,7 +163,7 @@ footer{padding:28px 0 40px;color:var(--sub);font-size:15px}
       <h1>Siti per le attività di Molfetta, <span class="hl">fatti per il telefono.</span></h1>
       <p>Sono Ettore. Creo siti veloci per bar, pizzerie, B&amp;B, palestre e negozi: con menu, prenotazioni e ordini dal tavolo, se ti servono.</p>
       <div class="btns">
-        <a class="btn wa" href="https://wa.me/393491408938?text=Ciao%20Ettore%2C%20vorrei%20un%20preventivo%20per%20un%20sito." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Chiedi un preventivo</a>
+        <a class="btn wa" href="#contatti" data-open-form><svg class="wa-ico"><use href="#wa"/></svg>Chiedi un preventivo</a>
         <a class="btn line" href="#lavori">Guarda i lavori</a>
       </div>
     </div>
@@ -253,7 +277,7 @@ footer{padding:28px 0 40px;color:var(--sub);font-size:15px}
     <div class="contact-box">
       <h2>Parliamo del tuo sito</h2>
       <p class="lead" style="margin-top:10px">Scrivimi cosa fa la tua attività: ti rispondo con un'idea e un prezzo.</p>
-      <p style="margin:22px 0 0"><a class="btn wa" href="https://wa.me/393491408938?text=Ciao%20Ettore%2C%20vorrei%20un%20preventivo%20per%20un%20sito." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg>Scrivimi su WhatsApp</a></p>
+      <p style="margin:22px 0 0"><a class="btn wa" href="#contatti" data-open-form><svg class="wa-ico"><use href="#wa"/></svg>Scrivi la tua richiesta</a></p>
       <ul>
         <li><span>Telefono</span><a href="tel:+393491408938">349 140 8938</a></li>
         <li><span>Email</span><a href="mailto:ettoredebenedictis@gmail.com">ettoredebenedictis@gmail.com</a></li>
@@ -262,6 +286,39 @@ footer{padding:28px 0 40px;color:var(--sub);font-size:15px}
     </div>
   </div>
 </section>
+
+
+<dialog class="req" id="req" aria-labelledby="reqTitle">
+  <div class="req-in">
+    <div id="reqForm">
+      <div class="req-top"><h2 id="reqTitle">Raccontami la tua attività</h2><button class="x" type="button" data-close aria-label="Chiudi">×</button></div>
+      <p class="hint">Compila i campi e premi il pulsante: si apre WhatsApp con il messaggio già scritto, devi solo inviarlo. Ti rispondo lì.</p>
+      <form id="f" novalidate>
+        <div class="two">
+          <label>Il tuo nome<input id="fName" autocomplete="name" required></label>
+          <label>Attività<input id="fBiz" placeholder="Es. bar, pizzeria, B&amp;B"></label>
+        </div>
+        <label>Cosa ti serve
+          <select id="fNeed">
+            <option>Un sito nuovo</option><option>Sito di una pagina</option><option>Sito completo</option>
+            <option>Ordini, prenotazioni o shop</option><option>Sistemare il mio sito</option><option>Manutenzione</option><option>Non lo so ancora, vorrei un consiglio</option>
+          </select>
+        </label>
+        <label>La tua richiesta <small>facoltativa</small><textarea id="fMsg" placeholder="Es. vorrei il menu online con i prezzi e un pulsante per prenotare"></textarea></label>
+        <label>Hai già un sito? <small>facoltativo, scrivi l'indirizzo</small><input id="fSite" inputmode="url" placeholder="www.iltuosito.it"></label>
+        <p class="err" id="fErr" role="alert"></p>
+        <button class="btn wa" type="submit"><svg class="wa-ico"><use href="#wa"/></svg>Invia su WhatsApp</button>
+        <p class="alt">Non usi WhatsApp? <a id="mailAlt" href="mailto:ettoredebenedictis@gmail.com">Mandala per email</a></p>
+      </form>
+    </div>
+    <div class="sent" id="reqSent" aria-live="polite">
+      <div class="req-top"><h2>Quasi fatto</h2><button class="x" type="button" data-close aria-label="Chiudi">×</button></div>
+      <p>Si è aperto WhatsApp con la tua richiesta: premi <strong>Invia</strong> nella chat e ti rispondo appena possibile.</p>
+      <p>Non si è aperto? <a id="waAgain" href="#" target="_blank" rel="noopener">Apri WhatsApp</a> oppure <a id="mailAgain" href="#">mandala per email</a>.</p>
+      <button class="btn line" type="button" data-close style="margin-top:8px">Chiudi</button>
+    </div>
+  </div>
+</dialog>
 
 <footer><div class="wrap">Ettore De Benedictis, Molfetta (BA). Le attività dei siti di esempio sono inventate.</div></footer>
 
@@ -273,6 +330,41 @@ footer{padding:28px 0 40px;color:var(--sub);font-size:15px}
   btns.forEach((b,k)=>b.addEventListener('click',()=>{go(k);stop();}));
   function stop(){clearInterval(timer);timer=null;}
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(()=>go((i+1)%imgs.length),3500);}
+})();
+
+(function(){
+  const PHONE='393491408938', EMAIL='ettoredebenedictis@gmail.com';
+  const d=document.getElementById('req'),f=document.getElementById('f');
+  const $=id=>document.getElementById(id);
+  let last=null;
+  function open(e,need){if(e)e.preventDefault();last=document.activeElement;$('reqForm').style.display='block';$('reqSent').style.display='none';
+    if(need){[...$('fNeed').options].forEach(o=>{if(o.text===need)o.selected=true;});}
+    if(typeof d.showModal==='function'){d.showModal();}else{location.href='mailto:'+EMAIL;return;}
+    setTimeout(()=>$('fName').focus(),30);}
+  function close(){d.close();if(last)last.focus();}
+  document.querySelectorAll('[data-open-form]').forEach(a=>a.addEventListener('click',e=>open(e,a.dataset.need)));
+  d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
+  d.addEventListener('click',e=>{if(e.target===d)close();});
+  function text(){
+    const lines=['Ciao Ettore, ti scrivo dal tuo sito.',
+      'Nome: '+$('fName').value.trim()];
+    if($('fBiz').value.trim())lines.push('Attività: '+$('fBiz').value.trim());
+    lines.push('Mi serve: '+$('fNeed').value);
+    if($('fSite').value.trim())lines.push('Sito attuale: '+$('fSite').value.trim());
+    if($('fMsg').value.trim())lines.push('Richiesta: '+$('fMsg').value.trim());
+    return lines.join('\n');
+  }
+  const mail=t=>'mailto:'+EMAIL+'?subject='+encodeURIComponent('Richiesta per un sito')+'&body='+encodeURIComponent(t);
+  $('mailAlt').addEventListener('click',e=>{if(!$('fName').value.trim()){e.preventDefault();$('fErr').textContent='Scrivi il tuo nome, così so chi sei.';$('fName').focus();return;}$('mailAlt').href=mail(text());});
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!$('fName').value.trim()){$('fErr').textContent='Scrivi il tuo nome, così so chi sei.';$('fName').focus();return;}
+    $('fErr').textContent='';
+    const t=text(),wa='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+    $('waAgain').href=wa;$('mailAgain').href=mail(t);
+    window.open(wa,'_blank','noopener');
+    $('reqForm').style.display='none';$('reqSent').style.display='block';
+  });
 })();
 </script>
 </body>
