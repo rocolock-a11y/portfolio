@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232A1A12'/><text x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23FFFFFF'>C</text></svg>">
+<title>Caffè del Porto – ordina dal tavolo (sito dimostrativo)</title>
+<meta name="description" content="Sito dimostrativo di un bar con ordini dal tavolo tramite QR code e asporto. Realizzato da Ettore De Benedictis.">
+<style>
+@font-face{font-family:Righteous;src:url(../../assets/fonts/righteous-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(../../assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:500;src:url(../../assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:700;src:url(../../assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--mint:#CFE8DF;--mint2:#E8F4EF;--cherry:#D7263D;--espresso:#2A1A12;--paper:#FFFFFF;--ink:#24201D;--muted:#6A625C;--line:#D9D2CB}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.demo-bar{background:#000;color:#fff;font-size:14px;padding:8px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.demo-bar a{color:#fff;display:inline-block;padding:10px 4px;margin:-10px -4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Righteous,sans-serif;font-weight:400;margin:0;line-height:1.1}
+
+.awning{height:22px;background:repeating-linear-gradient(90deg,var(--cherry) 0 44px,#fff 44px 88px);border-bottom:4px solid var(--espresso)}
+header.top{background:var(--mint)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;gap:12px;flex-wrap:wrap}
+.logo{font-family:Righteous,sans-serif;font-size:28px;color:var(--espresso);text-decoration:none}
+.mode{display:flex;background:#fff;border-radius:999px;padding:4px;border:2px solid var(--espresso)}
+.mode button{font:inherit;font-weight:700;border:0;background:transparent;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--espresso)}
+.mode button[aria-pressed="true"]{background:var(--espresso);color:#fff}
+
+.hero{background:var(--mint);padding:26px 0 40px}
+.hero .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.hero h1{font-size:clamp(36px,5.4vw,64px);color:var(--espresso);max-width:16ch}
+.hero p{margin:12px 0 0;color:#3F4A45;max-width:46ch}
+.where{background:#fff;border:2px solid var(--espresso);border-radius:14px;padding:14px 18px;min-width:250px}
+.where label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.where input,.where select{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
+
+main .wrap{display:grid;grid-template-columns:1fr 360px;gap:36px;padding-top:34px;padding-bottom:80px;align-items:start}
+.cats{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:#fff;padding:10px 0;z-index:2}
+.cats a{text-decoration:none;font-weight:700;border:2px solid var(--line);padding:7px 14px;border-radius:999px;font-size:15px}
+.cats a:hover{border-color:var(--espresso)}
+.cat{margin-top:26px}
+.cat h2{font-size:30px;color:var(--cherry);margin-bottom:6px}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:18px}
+.item p{margin:0;color:var(--muted);font-size:15px}
+.item .pr{font-weight:700}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--espresso);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--espresso);font-weight:700}
+.qty button.add{background:var(--espresso);color:#fff}
+.qty output{min-width:18px;text-align:center;font-weight:700}
+
+aside.cart{position:sticky;top:16px;background:var(--mint2);border:2px solid var(--espresso);border-radius:16px;padding:20px}
+aside.cart h2{font-size:26px;margin-bottom:4px}
+.cart .ctx{color:var(--muted);font-size:15px;margin:0 0 12px}
+.lines{list-style:none;padding:0;margin:0 0 12px;max-height:280px;overflow:auto}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.empty{color:var(--muted);font-size:15px}
+.cart textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;min-height:60px;font-size:15px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin:12px 0}
+.send{width:100%;font:inherit;font-weight:700;font-size:18px;background:var(--cherry);color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer}
+.send:disabled{background:#C9B9B4;cursor:not-allowed}
+.cart .err{color:var(--cherry);font-weight:700;font-size:15px;margin:8px 0 0}
+
+/* ticket */
+.ticket-wrap{position:fixed;inset:0;background:rgba(42,26,18,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.ticket{background:#fff;width:100%;max-width:360px;padding:26px 24px 30px;font-family:"DM Sans",sans-serif;position:relative;
+  -webkit-mask:radial-gradient(circle 8px at 8px 100%,#0000 98%,#000) -8px 0/16px 100% repeat-x;}
+.ticket h3{font-size:26px;text-align:center}
+.ticket .meta{text-align:center;color:var(--muted);font-size:14px;margin:4px 0 14px}
+.ticket .big{text-align:center;font-family:Righteous,sans-serif;font-size:44px;color:var(--cherry);line-height:1}
+.ticket ul{list-style:none;padding:0;margin:14px 0;border-top:2px dashed var(--ink);border-bottom:2px dashed var(--ink)}
+.ticket li{display:flex;justify-content:space-between;padding:6px 0}
+.ticket .note{font-size:14px;color:var(--muted)}
+.ticket button{margin-top:14px;width:100%;font:inherit;font-weight:700;padding:12px;border-radius:10px;border:2px solid var(--espresso);background:#fff;cursor:pointer}
+
+.mobile-bar{display:none}
+footer{background:var(--espresso);color:#D8CBBE;font-size:15px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  main .wrap{grid-template-columns:1fr}
+  aside.cart{position:static}
+  .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:5;background:var(--espresso);color:#fff;border-radius:14px;padding:12px 16px;justify-content:space-between;align-items:center;text-decoration:none;font-weight:700}
+  .mobile-bar[hidden]{display:none}
+  .demo-bar{font-size:12px;padding:6px 14px}
+  .where{width:100%}
+  .qty button{width:40px;height:40px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><span>Sito dimostrativo con un'attività inventata. Realizzato da Ettore De Benedictis.</span><a href="../../index.html#lavori">Torna al portfolio</a></div>
+<div class="awning" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Caffè del Porto</a>
+  <div class="mode" role="group" aria-label="Come vuoi ordinare">
+    <button type="button" id="mTable" aria-pressed="true">Al tavolo</button>
+    <button type="button" id="mTake" aria-pressed="false">Da asporto</button>
+  </div>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 id="heroTitle">Ordina dal tavolo, senza aspettare il cameriere.</h1>
+      <p id="heroText">Hai inquadrato il QR code sul tavolo: scegli dal menu e invia la comanda. Te la portiamo noi, paghi alla cassa quando vai via.</p>
+    </div>
+    <div class="where" id="where"></div>
+  </div>
+</section>
+
+<main><div class="wrap">
+  <div>
+    <nav class="cats" aria-label="Categorie" id="cats"></nav>
+    <div id="menu"></div>
+  </div>
+  <aside class="cart" id="cart" aria-labelledby="cartTitle">
+    <h2 id="cartTitle">La tua comanda</h2>
+    <p class="ctx" id="ctx"></p>
+    <ul class="lines" id="lines"></ul>
+    <label for="notes" style="font-weight:700;font-size:14px">Note per il bancone</label>
+    <textarea id="notes" placeholder="Es. latte di soia, cornetto scaldato"></textarea>
+    <div class="tot"><span>Totale</span><span id="tot">0,00 €</span></div>
+    <button class="send" id="send" disabled>Invia la comanda</button>
+    <p class="err" id="err" role="alert"></p>
+  </aside>
+</div></main>
+
+<a class="mobile-bar" href="#cart" id="mbar" hidden><span id="mcount"></span><span>Vedi comanda</span></a>
+
+<div class="ticket-wrap" id="tw" role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+  <div class="ticket">
+    <h3 id="tkTitle">Comanda inviata</h3>
+    <div class="meta" id="tkMeta"></div>
+    <div class="big" id="tkBig"></div>
+    <ul id="tkLines"></ul>
+    <div class="tot"><span>Totale</span><span id="tkTot"></span></div>
+    <p class="note" id="tkNote"></p>
+    <p class="note">Nel sito reale la comanda arriva al bancone su tablet, stampante o WhatsApp del locale.</p>
+    <button type="button" id="tkClose">Torna al menu</button>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>Aperti tutti i giorni dalle 6:30 alle 21:00. Via del Porto, Molfetta (indirizzo di esempio).</span><span>Caffè del Porto è un'attività di fantasia.</span></div></footer>
+
+<script>
+const M={
+ "Caffetteria":[["Caffè","Espresso",1.2],["Caffè leccese","Espresso, ghiaccio e latte di mandorla",2.5],["Cappuccino","",1.6],["Caffè d'orzo","Tazza grande",1.5],["Spremuta d'arancia","Arance di stagione",3]],
+ "Colazione":[["Cornetto","Vuoto, crema, cioccolato o marmellata",1.3],["Pasticciotto","Crema pasticcera, caldo",1.8],["Toast","Prosciutto cotto e formaggio",3]],
+ "Aperitivo":[["Spritz","Con stuzzichini della casa",5],["Analcolico della casa","Agrumi e menta",4],["Tagliere piccolo","Salumi e formaggi pugliesi, per 2",9]],
+ "Panini":[["Puccia salentina","Pomodoro, mozzarella, rucola",5],["Panino del porto","Polpo arrosto, patate, cime di rapa",8]]
+};
+const $=id=>document.getElementById(id);
+const euro=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const cart={};let mode='table';let orderNo=Math.floor(Math.random()*40)+20;
+const tableFromUrl=new URLSearchParams(location.search).get('tavolo');
+const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-');
+
+$('cats').innerHTML=Object.keys(M).map(c=>`<a href="#${slug(c)}">${c}</a>`).join('');
+$('menu').innerHTML=Object.entries(M).map(([c,items])=>`<div class="cat" id="${slug(c)}"><h2>${c}</h2>${items.map(([n,d,p])=>`
+  <div class="item"><div><h3>${n}</h3>${d?`<p>${d}</p>`:''}</div><span class="pr">${euro(p)}</span>
+  <div class="qty"><button type="button" aria-label="Togli ${n}" data-k="${n}" data-d="-1">−</button><output id="q-${slug(n)}">0</output><button type="button" class="add" aria-label="Aggiungi ${n}" data-k="${n}" data-d="1">+</button></div></div>`).join('')}</div>`).join('');
+const price={};Object.values(M).flat().forEach(([n,,p])=>price[n]=p);
+
+function setMode(m){mode=m;$('mTable').setAttribute('aria-pressed',m==='table');$('mTake').setAttribute('aria-pressed',m==='take');
+  if(m==='table'){
+    $('heroTitle').textContent='Ordina dal tavolo, senza aspettare il cameriere.';
+    $('heroText').textContent='Hai inquadrato il QR code sul tavolo: scegli dal menu e invia la comanda. Te la portiamo noi, paghi alla cassa quando vai via.';
+    $('where').innerHTML=`<label for="tab">Numero del tavolo</label><select id="tab">${Array.from({length:14},(_,i)=>`<option ${tableFromUrl==i+1||(!tableFromUrl&&i===6)?'selected':''}>${i+1}</option>`).join('')}</select>`;
+  }else{
+    const opts=[];const d=new Date();d.setMinutes(Math.ceil(d.getMinutes()/15)*15+15,0,0);
+    for(let i=0;i<10;i++){opts.push(d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}));d.setMinutes(d.getMinutes()+15);}
+    $('heroTitle').textContent='Ordina adesso, ritira senza fare la fila.';
+    $('heroText').textContent='Scegli l\'orario di ritiro: prepariamo tutto e lo trovi pronto alla cassa veloce. Paghi al ritiro, anche con carta.';
+    $('where').innerHTML=`<label for="pick">Orario di ritiro</label><select id="pick">${opts.map(o=>`<option>${o}</option>`).join('')}</select><label for="who" style="margin-top:10px">Nome per il ritiro</label><input id="who" autocomplete="given-name">`;
+  }
+  render();}
+function render(){
+  const ks=Object.keys(cart).filter(k=>cart[k]>0);let t=0,c=0;
+  $('lines').innerHTML=ks.length?ks.map(k=>{t+=cart[k]*price[k];c+=cart[k];return `<li><span>${cart[k]} × ${k}</span><span>${euro(cart[k]*price[k])}</span></li>`}).join(''):'<li class="empty">Aggiungi qualcosa dal menu con il pulsante +.</li>';
+  $('tot').textContent=euro(t);$('send').disabled=!ks.length;
+  $('ctx').textContent=mode==='table'?`Al tavolo ${document.getElementById('tab')?.value||''}`:'Da asporto';
+  $('mbar').hidden=!c;$('mcount').textContent=`${c} ${c===1?'prodotto':'prodotti'}, ${euro(t)}`;
+  Object.keys(price).forEach(k=>{const o=$('q-'+slug(k));if(o)o.textContent=cart[k]||0;});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+ +b.dataset.d);render();});
+document.addEventListener('change',e=>{if(e.target.id==='tab')render();});
+$('mTable').onclick=()=>setMode('table');$('mTake').onclick=()=>setMode('take');
+$('send').onclick=()=>{
+  $('err').textContent='';
+  if(mode==='take'&&!$('who').value.trim()){$('err').textContent='Scrivi il nome per il ritiro, così ti chiamiamo quando è pronto.';$('who').focus();return;}
+  const ks=Object.keys(cart).filter(k=>cart[k]>0);let t=0;
+  $('tkLines').innerHTML=ks.map(k=>{t+=cart[k]*price[k];return `<li><span>${cart[k]} × ${k}</span><span>${euro(cart[k]*price[k])}</span></li>`}).join('');
+  $('tkTot').textContent=euro(t);orderNo++;
+  $('tkMeta').textContent=`Comanda n. ${orderNo}, ore ${new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}`;
+  $('tkBig').textContent=mode==='table'?`Tavolo ${$('tab').value}`:`Ritiro ${$('pick').value}`;
+  const n=$('notes').value.trim();$('tkNote').textContent=n?`Note: ${n}`:'';
+  $('tw').style.display='flex';$('tkClose').focus();
+};
+$('tkClose').onclick=()=>{$('tw').style.display='none';Object.keys(cart).forEach(k=>cart[k]=0);$('notes').value='';render();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tw').style.display==='flex')$('tkClose').click();});
+setMode('table');
+</script>
+</body>
+</html>
