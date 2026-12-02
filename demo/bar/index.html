@@ -44,7 +44,7 @@ main .wrap{display:grid;grid-template-columns:1fr 360px;gap:36px;padding-top:34p
 .cats a:hover{border-color:var(--espresso)}
 .cat{margin-top:26px}
 .cat h2{font-size:30px;color:var(--cherry);margin-bottom:6px}
-.item{display:grid;grid-template-columns:1fr auto auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .item h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:18px}
 .item p{margin:0;color:var(--muted);font-size:15px}
 .item .pr{font-weight:700}
@@ -90,6 +90,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .where{width:100%}
   .qty button{width:40px;height:40px}
 }
+@media (max-width:360px){.item{column-gap:10px}.qty{gap:6px}.qty button{width:36px;height:36px}}
 </style>
 </head>
 <body>
