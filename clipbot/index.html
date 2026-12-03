@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipbot – automazione video in Python | Ettore De Benedictis</title>
+<meta name="description" content="Clipbot: software in Python che da un video lungo crea clip verticali con sottotitoli, le valuta con l'IA e le pubblica su TikTok e YouTube. Progetto di Ettore De Benedictis.">
+<meta property="og:title" content="Clipbot – automazione video in Python">
+<meta property="og:description" content="Da una diretta di ore a clip verticali pronte per i social, senza montaggio a mano.">
+<meta property="og:image" content="https://rocolock-a11y.github.io/portfolio/assets/img/clipbot_og.png">
+<meta property="og:url" content="https://rocolock-a11y.github.io/portfolio/clipbot/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:500;src:url(../assets/fonts/bricolage-grotesque-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;src:url(../assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;src:url(../assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--paper:#F4F6F8;--ink:#0E2433;--sub:#4A5B68;--yellow:#F2B705;--green:#0B6E4F;--line:#D5DDE3;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.num{font-family:"Bricolage Grotesque",sans-serif;font-weight:500}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.toolbar a.back{font-weight:700;text-decoration:none;display:inline-block;padding:10px 0;margin:-10px 0}
+.toolbar a.back:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 20px;font-size:16px;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.fill{background:var(--green);border-color:var(--green);color:#fff}
+.btn.fill:hover{background:#085a40;border-color:#085a40}
+.btn.light{border-color:#fff;color:#fff}
+.btn.light:hover{background:#fff;color:var(--ink)}
+
+/* hero */
+.hero{padding-top:28px;padding-bottom:56px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(52px,8vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.hero .tag{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.2;margin-top:18px;max-width:20ch}
+.hero .meta{color:var(--sub);margin-top:18px;max-width:52ch}
+.status{margin-top:22px;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:52ch;font-size:15.5px}
+.status .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--green);margin-top:7px}
+
+/* 16:9 -> 9:16 schema */
+.schema{display:flex;align-items:center;justify-content:center;gap:4%;padding:4px}
+.frame{position:relative;border-radius:10px;overflow:hidden;background:#1E3A4E;flex:none}
+.frame.wide{width:56%;max-width:300px;aspect-ratio:16/9}
+.frame.tall{position:relative;width:30%;max-width:170px;aspect-ratio:9/16;display:grid;grid-template-rows:42% 58%;box-shadow:0 0 0 4px var(--ink)}
+.game{position:absolute;inset:0;background:#1E3A4E}
+.game i{position:absolute;display:block;background:#2F5873;border-radius:4px}
+.cam{position:absolute;right:6%;bottom:8%;width:26%;aspect-ratio:4/3;background:#5E7C8F;border:2px solid var(--yellow);border-radius:6px;display:grid;place-items:center}
+.face{width:38%;aspect-ratio:1;border-radius:50%;background:#E8D5B5;position:relative}
+.face::after{content:"";position:absolute;left:-30%;right:-30%;top:105%;height:70%;border-radius:50% 50% 0 0;background:#E8D5B5}
+.tall .top{background:#5E7C8F;display:grid;place-items:center;overflow:hidden;border-bottom:2px solid var(--yellow)}
+.tall .top .face{width:34%}
+.tall .bottom{position:relative;background:#1E3A4E;overflow:hidden}
+.subs{position:absolute;left:0;right:0;top:calc(42% - .62em);white-space:nowrap;text-align:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(11px,1.6vw,17px);color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;letter-spacing:.01em;text-transform:uppercase;z-index:2}
+.subs b{color:var(--yellow);font-weight:800}
+.arrow{flex:none;width:7%;max-width:34px;height:auto;aspect-ratio:1;color:var(--ink)}
+.schema-cap{text-align:center;color:var(--sub);font-size:14.5px;margin-top:14px}
+
+/* example clip */
+.example{padding:8px 0 64px}
+.example .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.example h2{font-size:clamp(28px,3.4vw,38px)}
+.example p{color:var(--sub);margin-top:10px}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.notes li{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:14px;padding:14px 16px;border-radius:12px;background:var(--paper)}
+.notes li::before{content:"";grid-row:1/3;width:14px;height:14px;border-radius:4px;background:var(--yellow);margin-top:5px}
+.notes strong{font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+.notes span{color:var(--sub);font-size:16px}
+
+/* steps */
+section.block{padding:64px 0;border-top:1px solid var(--line)}
+.block h2{font-size:clamp(32px,4.4vw,52px)}
+.block .intro{color:var(--sub);margin-top:12px;max-width:60ch}
+ol.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ol.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px}
+ol.steps li.wide{grid-column:1/-1}
+.steps .n{grid-row:1/4;width:48px;height:48px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px}
+.steps li:last-child .n{background:var(--green)}
+.steps h3{font-size:22px;align-self:center}
+.steps p{color:var(--sub);font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tools span{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+
+/* decisions */
+.dec{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dec article{background:var(--ink);color:#fff;border-radius:16px;padding:24px}
+.dec h3{font-size:22px;color:var(--yellow)}
+.dec p{color:#C9D6DF;margin-top:10px;font-size:16px}
+
+/* code */
+.code{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+pre{margin:0;background:#0A1A25;color:#E4ECF1;border-radius:14px;padding:20px 22px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14.5px;line-height:1.6;overflow-x:auto}
+pre .c{color:#8FA6B5}
+pre .y{color:var(--yellow)}
+.code figcaption{color:var(--sub);font-size:14.5px;margin-bottom:8px}
+figure{margin:0}
+
+/* contact */
+.cta{background:var(--ink);color:#fff;border-radius:22px;padding:40px;margin:16px 0 56px;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:28px;align-items:center}
+.cta h2{font-size:clamp(28px,3.6vw,40px)}
+.cta p{color:#C9D6DF;margin-top:10px;max-width:52ch}
+.cta .btns{display:flex;gap:12px;flex-wrap:wrap}
+footer{color:var(--sub);font-size:14.5px;padding:0 0 40px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-bottom:40px}
+  .example .box{grid-template-columns:minmax(0,1fr);padding:22px}
+  ol.steps,.dec,.code{grid-template-columns:minmax(0,1fr)}
+  .cta{grid-template-columns:minmax(0,1fr);padding:28px}
+  section.block{padding:48px 0}
+  pre{font-size:13px;padding:16px}
+}
+@media (max-width:420px){
+  ol.steps li{grid-template-columns:40px minmax(0,1fr);padding:18px}
+  .steps .n{width:40px;height:40px;font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap toolbar">
+  <a class="back" href="../index.html">Torna al portfolio</a>
+  <a class="btn" href="../cv/">Il mio CV</a>
+</div>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Clipbot</h1>
+    <p class="tag">Da una diretta di ore a clip verticali pronte per i social, senza montaggio a mano.</p>
+    <p class="meta">Un programma in Python che ho scritto da zero nel <span class="num">2026</span>. Gli dai il link di un video lungo: lui trova i momenti migliori, li taglia in verticale con la facecam e i sottotitoli, li valuta con l'intelligenza artificiale e li prepara per TikTok e YouTube.</p>
+    <div class="status"><span class="dot" aria-hidden="true"></span><p>Funziona dall'inizio alla fine. La pubblicazione automatica è scritta e provata: aspetta l'approvazione delle API di TikTok e YouTube.</p></div>
+  </div>
+  <figure>
+    <div class="schema" role="img" aria-label="Schema: un video orizzontale con la facecam in un angolo diventa una clip verticale con la facecam in alto, il gioco sotto e i sottotitoli con la parola attiva in giallo.">
+      <div class="frame wide" aria-hidden="true">
+        <div class="game"><i style="left:8%;top:14%;width:40%;height:10%"></i><i style="left:8%;top:30%;width:24%;height:10%"></i><i style="left:55%;top:18%;width:30%;height:34%"></i><i style="left:8%;bottom:10%;width:48%;height:18%"></i></div>
+        <div class="cam"><div class="face"></div></div>
+      </div>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      <div class="frame tall" aria-hidden="true">
+        <div class="top"><div class="face"></div></div>
+        <div class="bottom">
+          <div class="game"><i style="left:10%;top:22%;width:50%;height:9%"></i><i style="left:10%;top:36%;width:30%;height:9%"></i><i style="left:20%;top:56%;width:62%;height:28%"></i></div>
+        </div>
+        <p class="subs">non ci <b>credo</b></p>
+      </div>
+    </div>
+    <figcaption class="schema-cap">Schema: la facecam va in alto, il gioco sotto, i sottotitoli si colorano parola per parola.</figcaption>
+  </figure>
+</div>
+
+<section class="example" aria-labelledby="ex-title">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2 id="ex-title">Il risultato, online</h2>
+        <p>Gli Shorts del mio canale YouTube sono generati da Clipbot. Aprine uno e guarda come lavora.</p>
+        <p style="margin-top:22px"><a class="btn fill" href="https://www.youtube.com/@MegaHamburger420/shorts" target="_blank" rel="noopener">Guarda gli Shorts su YouTube</a></p>
+      </div>
+      <ul class="notes">
+        <li><strong>L'inquadratura</strong><span>La facecam è in alto e il gioco o la chat sotto, senza scatti durante la clip.</span></li>
+        <li><strong>I sottotitoli</strong><span>Tre parole alla volta, con la parola detta in quel momento in giallo.</span></li>
+        <li><strong>Il momento scelto</strong><span>La clip parte poco prima della battuta o della reazione, non a caso.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Come funziona</h2>
+    <p class="intro">Un solo comando avvia tutte le fasi, una dopo l'altra. Ogni progetto ha la sua cartella, così si può ripartire da qualsiasi punto.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Scarica il video</h3><p>Prende il video lungo dal link, per esempio una diretta o un video di YouTube.</p><div class="tools"><span>yt-dlp</span><span>Deno</span></div></li>
+      <li><span class="n">2</span><h3>Trascrive il parlato</h3><p>Estrae l'audio e lo trasforma in testo, con il momento esatto di ogni parola.</p><div class="tools"><span>FFmpeg</span><span>Whisper</span></div></li>
+      <li><span class="n">3</span><h3>Trova i momenti migliori</h3><p>Dà un punteggio a ogni tratto incrociando i picchi dell'audio, come urla e risate, con quello che viene detto. In più, a richiesta, Claude legge tutta la trascrizione e propone i momenti da tagliare.</p><div class="tools"><span>Python</span><span>Claude Sonnet</span></div></li>
+      <li><span class="n">4</span><h3>Taglia in verticale 9:16</h3><p>Riconosce dove sono i volti e costruisce l'inquadratura: facecam in alto e gioco sotto, oppure schermo diviso fino a 4 persone.</p><div class="tools"><span>OpenCV</span><span>YuNet</span></div></li>
+      <li><span class="n">5</span><h3>Aggiunge i sottotitoli</h3><p>Sottotitoli in stile karaoke: tre parole per riga, la parola detta in quel momento diventa gialla. Vengono impressi direttamente nel video.</p><div class="tools"><span>ASS</span><span>FFmpeg</span></div></li>
+      <li><span class="n">6</span><h3>Valuta ogni clip</h3><p>Claude guarda alcuni fotogrammi e legge il testo di ogni clip, poi dà un giudizio. Così scarto le clip deboli prima di pubblicarle.</p><div class="tools"><span>Claude Haiku</span><span>API Anthropic</span></div></li>
+      <li class="wide"><span class="n">7</span><h3>Pubblica su TikTok e YouTube</h3><p>Script di pubblicazione automatica scritti e provati. L'app TikTok è in revisione e per YouTube è in corso la verifica delle API: quando arrivano le approvazioni, le clip escono da sole.</p><div class="tools"><span>TikTok API</span><span>YouTube Data API</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Problemi che ho risolto</h2>
+    <div class="dec">
+      <article>
+        <h3>Inquadratura ferma, non mal di mare</h3>
+        <p>La prima versione seguiva il volto fotogramma per fotogramma: l'immagine si muoveva di continuo e dava fastidio da guardare. L'ho rifatta: analizzo fotogrammi a campione, raggruppo le posizioni dei volti e scelgo un taglio stabile per tutta la clip.</p>
+      </article>
+      <article>
+        <h3>L'IA come secondo parere</h3>
+        <p>Il punteggio automatico trova i picchi, ma non sa se un momento è davvero divertente. Per questo ogni clip passa da Claude, che vede fotogrammi e testo e la giudica come farebbe una persona.</p>
+      </article>
+      <article>
+        <h3>Un modello che impara i miei gusti</h3>
+        <p>Do un voto da 1 a 5 a ogni clip e lo salvo insieme alle sue caratteristiche. Con circa <span class="num">50</span> clip votate potrò addestrare un modello che prevede quali clip funzioneranno.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Dal terminale</h2>
+    <p class="intro">Si usa con un comando. Il risultato di ogni fase finisce in una cartella separata, così posso controllarla o rifarla da sola.</p>
+    <div class="code">
+      <figure>
+        <figcaption>Il comando</figcaption>
+<pre><span class="c"># tutte le fasi, dal link alle clip finite</span>
+python pipeline.py <span class="y">"URL"</span> nome-progetto
+
+<span class="c"># con l'analisi completa della trascrizione</span>
+python pipeline.py <span class="y">"URL"</span> nome-progetto --con-claude</pre>
+      </figure>
+      <figure>
+        <figcaption>Le cartelle di un progetto</figcaption>
+<pre>progetti/nome-progetto/
+└── clip/
+    ├── grezze/            <span class="c"># tagli dal video originale</span>
+    ├── verticali/         <span class="c"># formato 9:16 con facecam</span>
+    ├── sottotitoli_ass/   <span class="c"># sottotitoli karaoke</span>
+    └── finali/            <span class="c"># pronte da pubblicare</span></pre>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta">
+    <div>
+      <h2>Vuoi vederlo dal vivo?</h2>
+      <p>Il codice non è pubblico. Te lo mostro volentieri durante un colloquio o in videochiamata, con una prova su un video a tua scelta.</p>
+    </div>
+    <div class="btns">
+      <a class="btn fill" href="https://wa.me/393491408938?text=Ciao%20Ettore%2C%20ho%20visto%20Clipbot%20sul%20tuo%20sito." target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+      <a class="btn light" href="mailto:ettoredebenedictis@gmail.com?subject=Clipbot">Mandami un'email</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="wrap">Ettore De Benedictis, Molfetta (BA). <a href="../cv/">Leggi il CV</a> o <a href="../index.html">guarda i siti che realizzo</a>.</footer>
+
+</body>
+</html>
